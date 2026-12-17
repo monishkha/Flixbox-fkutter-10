@@ -1,0 +1,8 @@
+{
+  "name": "FlixBox",
+  "description": "Multi-OTT streaming experience across FlixBox, Netflix, Prime Video, JioHotstar, ZEE5, Apple TV+, SonyLIV, Discovery+, aha, and Live TV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

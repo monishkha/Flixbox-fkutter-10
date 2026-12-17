@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="670.673" height="665.193" viewBox="0 0 670.673 665.193">
+          <defs>
+            <linearGradient id="linear-gradient" x1="0.922" y1="0.417" x2="0.027" y2="0.424" gradientUnits="objectBoundingBox">
+              <stop offset="0" style="stop-color: rgba(152, 80, 108, 1)" />
+              <stop offset="3%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="6%" style="stop-color: rgba(246, 160, 51, 1)" />
+              <stop offset="9%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="15%" style="stop-color: rgba(141, 55, 5, 1)" />
+              <stop offset="21%" style="stop-color: rgba(246, 160, 51, 1)" />
+              <stop offset="25%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="28%" style="stop-color: rgba(246, 160, 51, 1)" />
+              <stop offset="32%" style="stop-color: rgba(141, 55, 5, 1)" />
+              <stop offset="37%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="43%" style="stop-color: rgba(152, 80, 108, 1)" />
+              <stop offset="47%" style="stop-color: rgba(152, 80, 108, 1)" />
+              <stop offset="52%" style="stop-color: rgba(152, 80, 108, 1)" />
+              <stop offset="62%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="63%" style="stop-color: rgba(246, 160, 51, 1)" />
+              <stop offset="65%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="71%" style="stop-color: rgba(246, 160, 51, 1)" />
+              <stop offset="72%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="80%" style="stop-color: rgba(246, 160, 51, 1)" />
+              <stop offset="86%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset="88%" style="stop-color: rgba(246, 160, 51, 1)" />
+              <stop offset="92%" style="stop-color: rgba(237, 0, 61, 1)" />
+              <stop offset=" 97%" style="stop-color: rgba(246, 160, 51, 1)" />
+            </linearGradient>
+            
+            
+            
+          </defs>
+          <g id="logo" transform="translate(-593.374 -196.486)">
+            <g transform="matrix(1, 0, 0, 1, 593.37, 196.49)">
+              <path id="band4" data-name="4" d="M53.929,0H610.673V80H0Z" transform="translate(30 338.01)" fill="#d10303" />
+            </g>
+            </g>
+        </svg>

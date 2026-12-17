@@ -1,0 +1,90 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--maxmemory", "192mb", "--maxmemory-policy", "allkeys-lru", "--loglevel", "warning"]
+    mem_limit: 256m
+    networks:
+      - backend_net
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:latest
+    restart: unless-stopped
+    mem_limit: 384m
+    networks:
+      - backend_net
+    ports:
+      - "127.0.0.1:${AIOSTREAMS_PORT:-3002}:3000"
+    environment:
+      PORT: "3000"
+      BASE_URL: "${AIOSTREAMS_BASE_URL:-http://localhost:3002}"
+      SECRET_KEY: "${AIOSTREAMS_SECRET_KEY:-}"
+    volumes:
+      - aiostreams_data:/app/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    mem_limit: 768m
+    depends_on:
+      redis:
+        condition: service_healthy
+      aiostreams:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - backend_net
+      - edge_net
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-3001}:3001"
+    environment:
+      NODE_ENV: production
+      BACKEND_PORT: "3001"
+      APP_URL: "${APP_URL:-http://localhost}"
+      FRONTEND_URL: "${FRONTEND_URL:-http://localhost}"
+      CORS_ORIGIN: "${CORS_ORIGIN:-http://localhost,http://127.0.0.1}"
+      SESSION_SECRET: "${SESSION_SECRET:-}"
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379}"
+      AIOSTREAMS_MANIFEST_URL: "${AIOSTREAMS_MANIFEST_URL:-}"
+      CLOUDSTREAM_BASE_URL: "${CLOUDSTREAM_BASE_URL:-http://host.docker.internal:8080}"
+      TMDB_API_KEY: "${TMDB_API_KEY:-}"
+      TMDB_RELAY_URL: "${TMDB_RELAY_URL:-}"
+      STREAMTAPE_API_LOGIN: "${STREAMTAPE_API_LOGIN:-}"
+      STREAMTAPE_API_KEY: "${STREAMTAPE_API_KEY:-}"
+      STREAMTAPE_AUTO_MIRROR: "${STREAMTAPE_AUTO_MIRROR:-1}"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_API_BASE_URL: "${VITE_API_BASE_URL:-/api}"
+    restart: unless-stopped
+    mem_limit: 128m
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - edge_net
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+
+networks:
+  backend_net:
+    driver: bridge
+  edge_net:
+    driver: bridge
+
+volumes:
+  redis_data:
+  aiostreams_data:
